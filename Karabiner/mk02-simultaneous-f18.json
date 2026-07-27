@@ -1,0 +1,54 @@
+{
+  "title": "MK-02BK simultaneous keys",
+  "rules": [
+    {
+      "description": "MK-02BK: press F16 + F17 together to send F18",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "simultaneous": [
+              {
+                "key_code": "f16"
+              },
+              {
+                "key_code": "f17"
+              }
+            ],
+            "simultaneous_options": {
+              "detect_key_down_uninterruptedly": false,
+              "key_down_order": "insensitive",
+              "key_up_order": "insensitive",
+              "key_up_when": "all"
+            },
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f18",
+              "repeat": false
+            }
+          ],
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 34824,
+                  "product_id": 26113
+                }
+              ]
+            }
+          ],
+          "parameters": {
+            "basic.simultaneous_threshold_milliseconds": 100
+          }
+        }
+      ]
+    }
+  ]
+}

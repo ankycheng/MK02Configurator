@@ -1,0 +1,67 @@
+name: MK02Configurator
+options:
+  bundleIdPrefix: com.ankycheng
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  MK02Configurator:
+    type: application
+    platform: macOS
+    sources:
+      - path: MK02Configurator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ankycheng.MK02Configurator
+        PRODUCT_NAME: MK02Configurator
+        MARKETING_VERSION: 0.1.1
+        CURRENT_PROJECT_VERSION: 2
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MK-02 設定工具
+        INFOPLIST_KEY_CFBundleShortVersionString: 0.1.1
+        INFOPLIST_KEY_CFBundleVersion: 2
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+    dependencies:
+      - sdk: IOKit.framework
+  MK02ConfiguratorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: MK02ConfiguratorTests
+    dependencies:
+      - target: MK02Configurator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ankycheng.MK02ConfiguratorTests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+schemes:
+  MK02Configurator:
+    build:
+      targets:
+        MK02Configurator: all
+        MK02ConfiguratorTests: [test]
+    test:
+      targets:
+        - MK02ConfiguratorTests
+  MK02HardwareWriteTest:
+    build:
+      targets:
+        MK02Configurator: all
+        MK02ConfiguratorTests: [test]
+    test:
+      targets:
+        - name: MK02ConfiguratorTests
+          selectedTests:
+            - DeviceWriteTests/testRoundTripCurrentConfigurationWithoutChangingValues()
+      environmentVariables:
+        MK02_ALLOW_WRITE_TESTS: "1"
